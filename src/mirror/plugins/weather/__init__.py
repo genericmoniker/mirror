@@ -150,7 +150,8 @@ def _time_from_seconds(seconds: int, tz: ZoneInfo) -> str:
 
 
 def _reshape_air(data_list: list) -> dict:
-    if not data_list:
+    if not data_list or not isinstance(data_list, list):
+        _logger.warning("Invalid air quality data received: %s", data_list)
         return {
             "aqi": -1,
             "category": "Unavailable",
